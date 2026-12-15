@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tsugite
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tsugiteactormesh.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tsugite")
+  (:iri-base "https://itonami.cloud/ns/tsugite-actor-mesh#")
+
+  (class :tsugite-actor-mesh/ActorDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/actorName :tsugite-actor-mesh/sourcePath :tsugite-actor-mesh/scale :tsugite-actor-mesh/triggerTopic :tsugite-actor-mesh/requiredCapabilities :tsugite-actor-mesh/placementTier])
+    (:invariant "An actor must be registered with a valid trigger topic and placement tier before it can become active; deactivation requires all in-flight I")
+    (:meaning "Governs the registration, activation, and deactivation lifecycle of Kotoba actors within the tsugite mesh."))
+
+  (class :tsugite-actor-mesh/IeFlowPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/pipelineName :tsugite-actor-mesh/sourceMethod :tsugite-actor-mesh/stageCount :tsugite-actor-mesh/isRunning :tsugite-actor-mesh/lastRunAt :tsugite-actor-mesh/errorCount])
+    (:invariant "A datom emission must have a monotonically increasing transaction number, and its entity-attribute-value triple must resolve to a known attr")
+    (:meaning "Ensures that every datom emission is structurally valid and verifiable within the Kotoba datom store."))
+
+  (class :tsugite-actor-mesh/DatomEmission
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/datomTx :tsugite-actor-mesh/datomE :tsugite-actor-mesh/datomA :tsugite-actor-mesh/datomV :tsugite-actor-mesh/emittedAt :tsugite-actor-mesh/isVerified])
+    (:invariant "A social post can only transition along defined edges of the state machine; locked posts reject all further transitions until explicitly unl")
+    (:meaning "Enforces valid state transitions for social posts within the tsugite social module."))
+
+  (class :tsugite-actor-mesh/SocialPostState
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/postId :tsugite-actor-mesh/currentState :tsugite-actor-mesh/previousState :tsugite-actor-mesh/transitionCount :tsugite-actor-mesh/lastTransitionAt :tsugite-actor-mesh/isLocked])
+    (:invariant "A coverage report must show line coverage >= 0.80 and branch coverage >= 0.70 with zero failed tests for a method to be considered productio")
+    (:meaning "Defines minimum coverage thresholds that a coverage report must meet before a method can be promoted to active status."))
+
+  (class :tsugite-actor-mesh/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/reportName :tsugite-actor-mesh/lineCoverage :tsugite-actor-mesh/branchCoverage :tsugite-actor-mesh/totalTestsRun :tsugite-actor-mesh/testsPassed :tsugite-actor-mesh/testsFailed])
+    (:invariant "If a method's average invocation duration exceeds 500ms or its invocation count exceeds 10000 in a single pipeline run, the method must be f")
+    (:meaning "Tracks and constrains the invocation count and average duration of Kotoba methods to prevent resource exhaustion."))
+
+  (class :tsugite-actor-mesh/KotobaMethod
+    (:extends [:kotoba/Resource])
+    (:implements [:tsugite-actor-mesh/DomainGovernedArtifact])
+    (:primary-key :tsugite-actor-mesh/entityId)
+    (:required [:tsugite-actor-mesh/entityId :tsugite-actor-mesh/methodName :tsugite-actor-mesh/sourceFile :tsugite-actor-mesh/namespace :tsugite-actor-mesh/invocationCount :tsugite-actor-mesh/avgDurationMs :tsugite-actor-mesh/isDeprecated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Kotoba method definition within the tsugite source tree, representing a callable unit of logic."))
+
+  (relation :tsugite-actor-mesh/actorTriggersPipeline
+    (:from :tsugite-actor-mesh/ActorDefinition)
+    (:to :tsugite-actor-mesh/IeFlowPipeline)
+    (:foreign-key :tsugite-actor-mesh/entityId))
+
+  (relation :tsugite-actor-mesh/pipelineEmitsDatom
+    (:from :tsugite-actor-mesh/IeFlowPipeline)
+    (:to :tsugite-actor-mesh/DatomEmission)
+    (:foreign-key :tsugite-actor-mesh/entityId))
+
+  (relation :tsugite-actor-mesh/methodDrivesPipeline
+    (:from :tsugite-actor-mesh/KotobaMethod)
+    (:to :tsugite-actor-mesh/IeFlowPipeline)
+    (:foreign-key :tsugite-actor-mesh/entityId))
+
+  (relation :tsugite-actor-mesh/methodCoveredByReport
+    (:from :tsugite-actor-mesh/KotobaMethod)
+    (:to :tsugite-actor-mesh/CoverageReport)
+    (:foreign-key :tsugite-actor-mesh/entityId))
+
+  (relation :tsugite-actor-mesh/actorManagesSocialPost
+    (:from :tsugite-actor-mesh/ActorDefinition)
+    (:to :tsugite-actor-mesh/SocialPostState)
+    (:foreign-key :tsugite-actor-mesh/entityId))
+
+  (action :tsugite-actor-mesh/register-actor-definition
+    (:target :tsugite-actor-mesh/ActorDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new Kotoba actor component into the tsugite mesh with its source path, trigger topic, and placement constraints."))
+
+  (action :tsugite-actor-mesh/execute-ie-flow-pipeline
+    (:target :tsugite-actor-mesh/IeFlowPipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers execution of an IE-flow pipeline, invoking the entry-point method and processing through all defined stages."))
+
+  (action :tsugite-actor-mesh/emit-datom-transaction
+    (:target :tsugite-actor-mesh/DatomEmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new datom emission event with its transaction, entity, attribute, and value for the Kotoba datom store."))
+
+  (action :tsugite-actor-mesh/transition-social-post-state
+    (:target :tsugite-actor-mesh/SocialPostState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a social post to a new state in the state machine, recording the transition and locking if required."))
+
+  (action :tsugite-actor-mesh/generate-coverage-report
+    (:target :tsugite-actor-mesh/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the coverage_report method to produce a new coverage report measuring line, branch, and test coverage across the repository."))
+
+  (action :tsugite-actor-mesh/deprecate-kotoba-method
+    (:target :tsugite-actor-mesh/KotobaMethod)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Kotoba method as deprecated, signaling that it should no longer be invoked in new pipelines."))
+
+)
