@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-tsugite" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsugite-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.tsugiteactormesh" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.tsugiteontology" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiTsugite" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Tsugite Actor Mesh Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the tsugite Kotoba actor-mesh application, modeling actor lifecycle, IE-flow pipelines, datom emission, social-post state machines, and coverage reporting across edge-tier deployments." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/tsugite-actor-mesh-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Tsugite Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the tsugite Kotoba application covering actor definitions, Kotoba methods, datom emissions, IE flow pipelines, coverage reports, and social post state machines." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "tsugiteOntologyToRepositoryAnchor",
+    "fromObject": "ActorDefinition",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "tsugiteOntologyToCanonicalParent",
+    "fromObject": "ActorDefinition",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/tsugite-ontology-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -18,35 +40,35 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "ActorDefinition": "entityId",
-  "IeFlowPipeline": "entityId",
+  "KotobaMethod": "entityId",
   "DatomEmission": "entityId",
-  "SocialPostState": "entityId",
+  "IeFlowPipeline": "entityId",
   "CoverageReport": "entityId",
-  "KotobaMethod": "entityId"
+  "SocialPostState": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-actor-definition": {
     "objectType": "ActorDefinition",
     "primaryKey": "entityId"
   },
-  "execute-ie-flow-pipeline": {
-    "objectType": "IeFlowPipeline",
+  "deprecate-kotoba-method": {
+    "objectType": "KotobaMethod",
     "primaryKey": "entityId"
   },
   "emit-datom-transaction": {
     "objectType": "DatomEmission",
     "primaryKey": "entityId"
   },
-  "transition-social-post-state": {
-    "objectType": "SocialPostState",
+  "execute-ie-flow-pipeline": {
+    "objectType": "IeFlowPipeline",
     "primaryKey": "entityId"
   },
   "generate-coverage-report": {
     "objectType": "CoverageReport",
     "primaryKey": "entityId"
   },
-  "deprecate-kotoba-method": {
-    "objectType": "KotobaMethod",
+  "transition-social-post-state": {
+    "objectType": "SocialPostState",
     "primaryKey": "entityId"
   }
 } as const;

@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    branchCoverage: {
-      displayName: 'BranchCoverage';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    coveredMethods: {
+      displayName: 'CoveredMethods';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,17 +53,29 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
+    generatedAt: {
+      displayName: 'GeneratedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lineCoverage: {
-      displayName: 'LineCoverage';
+    isStale: {
+      displayName: 'IsStale';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reportName: {
       displayName: 'ReportName';
@@ -59,22 +83,16 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
-    testsFailed: {
-      displayName: 'TestsFailed';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    testsPassed: {
-      displayName: 'TestsPassed';
+    totalMethods: {
+      displayName: 'TotalMethods';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    totalTestsRun: {
-      displayName: 'TotalTestsRun';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     updatedAt: {
@@ -92,10 +110,14 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Runs the coverage_report method to produce a new coverage report measuring line, branch, and test coverage across the repository.
+   * Produces a new coverage report by analyzing test coverage across all Kotoba methods.
    */
   export interface Params {
-    readonly branchCoverage: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly coveredMethods: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +127,19 @@ export namespace generateCoverageReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lineCoverage: ActionParam.PrimitiveType<'double'>;
+    readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reportName: ActionParam.PrimitiveType<'string'>;
 
-    readonly testsFailed?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly testsPassed?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly totalTestsRun?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly totalMethods: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the coverage_report method to produce a new coverage report measuring line, branch, and test coverage across the repository.
+     * Produces a new coverage report by analyzing test coverage across all Kotoba methods.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -140,30 +164,33 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Runs the coverage_report method to produce a new coverage report measuring line, branch, and test coverage across the repository.
+ * Produces a new coverage report by analyzing test coverage across all Kotoba methods.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} branchCoverage
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
+ * @param {ActionParam.PrimitiveType<"integer">} coveredMethods
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} lineCoverage
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} reportName
- * @param {ActionParam.PrimitiveType<"integer">} [testsFailed]
- * @param {ActionParam.PrimitiveType<"integer">} [testsPassed]
- * @param {ActionParam.PrimitiveType<"integer">} [totalTestsRun]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalMethods
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: 'Runs the coverage_report method to produce a new coverage report measuring line, branch, and test coverage across the repository.';
+    description: 'Produces a new coverage report by analyzing test coverage across all Kotoba methods.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {

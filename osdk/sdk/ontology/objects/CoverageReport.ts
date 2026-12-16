@@ -17,31 +17,46 @@ import type {
 
 export namespace CoverageReport {
   export type PropertyKeys =
-    | 'branchCoverage'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
+    | 'coveredMethods'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'lineCoverage'
+    | 'isStale'
+    | 'ontologyVerificationState'
     | 'reportName'
-    | 'testsFailed'
-    | 'testsPassed'
-    | 'totalTestsRun'
+    | 'repositoryAnchorId'
+    | 'totalMethods'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredMethod: $SingleLinkAccessor<KotobaMethod>;
+    readonly coveredMethodsRef4: $SingleLinkAccessor<KotobaMethod>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BranchCoverage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly branchCoverage: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoveredMethods'
+     */
+    readonly coveredMethods: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +84,27 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineCoverage'
+     *   display name: 'IsStale'
      */
-    readonly lineCoverage: $PropType['double'] | undefined;
+    readonly isStale: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +114,15 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'TestsFailed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testsFailed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestsPassed'
+     *   display name: 'TotalMethods'
      */
-    readonly testsPassed: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalTestsRun'
-     */
-    readonly totalTestsRun: $PropType['integer'] | undefined;
+    readonly totalMethods: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     strictProps: CoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageReport';
-    description: 'A generated coverage report from the tsugite coverage_report method, measuring test and code coverage across the repository.';
+    description: 'A generated coverage report summarizing test and method coverage across the tsugite repository.';
     displayName: 'Coverage Report';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredMethod: $ObjectMetadata.Link<KotobaMethod, false>;
+      coveredMethodsRef4: $ObjectMetadata.Link<KotobaMethod, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,21 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BranchCoverage'
+       *   display name: 'CanonicalTargetId'
        */
-      branchCoverage: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoveredMethods'
+       */
+      coveredMethods: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +231,27 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineCoverage'
+       *   display name: 'IsStale'
        */
-      lineCoverage: $PropertyDef<'double', 'nullable', 'single'>;
+      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +261,15 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TestsFailed'
+       *   display name: 'RepositoryAnchorId'
        */
-      testsFailed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestsPassed'
+       *   display name: 'TotalMethods'
        */
-      testsPassed: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalTestsRun'
-       */
-      totalTestsRun: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalMethods: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

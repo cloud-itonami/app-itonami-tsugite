@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IeFlowPipeline } from './IeFlowPipeline.js';
+import type { KotobaMethod } from './KotobaMethod.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,33 @@ import type {
 
 export namespace DatomEmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomA'
-    | 'datomE'
-    | 'datomTx'
-    | 'datomV'
+    | 'datomCount'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'isCommitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceMethod'
+    | 'transactionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emittingPipeline: $SingleLinkAccessor<IeFlowPipeline>;
+    readonly producingMethod: $SingleLinkAccessor<KotobaMethod>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,27 +53,9 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'DatomA'
+     *   display name: 'DatomCount'
      */
-    readonly datomA: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomE'
-     */
-    readonly datomE: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomTx'
-     */
-    readonly datomTx: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomV'
-     */
-    readonly datomV: $PropType['string'] | undefined;
+    readonly datomCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +89,33 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsCommitted'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isCommitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceMethod'
+     */
+    readonly sourceMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransactionId'
+     */
+    readonly transactionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     strictProps: DatomEmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEmission';
-    description: 'A single datom emission event produced by the tsugite datom_emit method, representing a fact assertion in the Kotoba datom store.';
+    description: 'A datom transaction emitted by the tsugite system, recording entity-attribute-value triples for the Kotoba graph database.';
     displayName: 'Datom Emission';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emittingPipeline: $ObjectMetadata.Link<IeFlowPipeline, false>;
+      producingMethod: $ObjectMetadata.Link<KotobaMethod, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,27 +194,9 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomA'
+       *   display name: 'DatomCount'
        */
-      datomA: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomE'
-       */
-      datomE: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomTx'
-       */
-      datomTx: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomV'
-       */
-      datomV: $PropertyDef<'string', 'nullable', 'single'>;
+      datomCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +230,33 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsCommitted'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceMethod'
+       */
+      sourceMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransactionId'
+       */
+      transactionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

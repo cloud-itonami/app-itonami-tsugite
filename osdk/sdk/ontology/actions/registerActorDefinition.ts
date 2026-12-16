@@ -17,6 +17,18 @@ export namespace registerActorDefinition {
       nullable: false;
       type: 'string';
     };
+    appVersion: {
+      displayName: 'AppVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,8 +59,26 @@ export namespace registerActorDefinition {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     placementTier: {
       displayName: 'PlacementTier';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    placementZone: {
+      displayName: 'PlacementZone';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -57,18 +87,6 @@ export namespace registerActorDefinition {
       displayName: 'RequiredCapabilities';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    scale: {
-      displayName: 'Scale';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    sourcePath: {
-      displayName: 'SourcePath';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     triggerTopic: {
@@ -92,10 +110,14 @@ export namespace registerActorDefinition {
   };
 
   /**
-   * Registers a new Kotoba actor component into the tsugite mesh with its source path, trigger topic, and placement constraints.
+   * Registers a new actor in the tsugite Kotoba mesh with trigger topic, capabilities, and placement zone.
    */
   export interface Params {
     readonly actorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly appVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +129,15 @@ export namespace registerActorDefinition {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly placementTier?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly placementZone: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly requiredCapabilities?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly scale: ActionParam.PrimitiveType<'integer'>;
-
-    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
     readonly triggerTopic?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerActorDefinition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new Kotoba actor component into the tsugite mesh with its source path, trigger topic, and placement constraints.
+     * Registers a new actor in the tsugite Kotoba mesh with trigger topic, capabilities, and placement zone.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorDefinition.Params,
@@ -140,22 +164,25 @@ export namespace registerActorDefinition {
 }
 
 /**
- * Registers a new Kotoba actor component into the tsugite mesh with its source path, trigger topic, and placement constraints.
+ * Registers a new actor in the tsugite Kotoba mesh with trigger topic, capabilities, and placement zone.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} appVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [placementTier]
+ * @param {ActionParam.PrimitiveType<"string">} placementZone
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [requiredCapabilities]
- * @param {ActionParam.PrimitiveType<"integer">} scale
- * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"string">} [triggerTopic]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerActorDefinition {
 export interface registerActorDefinition extends ActionDefinition<registerActorDefinition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorDefinition';
-    description: 'Registers a new Kotoba actor component into the tsugite mesh with its source path, trigger topic, and placement constraints.';
+    description: 'Registers a new actor in the tsugite Kotoba mesh with trigger topic, capabilities, and placement zone.';
     displayName: 'Register Actor Definition';
     modifiedEntities: {
       ActorDefinition: {

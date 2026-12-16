@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ActorDefinition } from './ActorDefinition.js';
+import type { DatomEmission } from './DatomEmission.js';
 import type { IeFlowPipeline } from './IeFlowPipeline.js';
 import type { CoverageReport } from './CoverageReport.js';
 import type {
@@ -18,32 +20,36 @@ import type {
 
 export namespace KotobaMethod {
   export type PropertyKeys =
-    | 'avgDurationMs'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invocationCount'
     | 'isDeprecated'
+    | 'lastModifiedAt'
     | 'methodName'
-    | 'namespace'
-    | 'sourceFile'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scale'
+    | 'sourcePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly coveringReports: CoverageReport.ObjectSet;
-    readonly drivenPipelines: IeFlowPipeline.ObjectSet;
+    readonly definingActor: $SingleLinkAccessor<ActorDefinition>;
+    readonly invokedPipelines: IeFlowPipeline.ObjectSet;
+    readonly producedEmissions: DatomEmission.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AvgDurationMs'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly avgDurationMs: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +83,15 @@ export namespace KotobaMethod {
     /**
      *   property status: active
      *
-     *   display name: 'InvocationCount'
-     */
-    readonly invocationCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsDeprecated'
      */
     readonly isDeprecated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +101,27 @@ export namespace KotobaMethod {
     /**
      *   property status: active
      *
-     *   display name: 'Namespace'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly namespace: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFile'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceFile: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Scale'
+     */
+    readonly scale: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePath'
+     */
+    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +164,7 @@ export interface KotobaMethod extends $ObjectTypeDefinition {
     strictProps: KotobaMethod.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaMethod';
-    description: 'A Kotoba method definition within the tsugite source tree, representing a callable unit of logic.';
+    description: 'A Kotoba method definition within the tsugite application, such as analyze, autorun, coverage_report, datom_emit, ie_flow, mesh, social, or kotoba.';
     displayName: 'Kotoba Method';
     icon: {
       type: 'blueprint';
@@ -155,14 +173,16 @@ export interface KotobaMethod extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveringReports: $ObjectMetadata.Link<CoverageReport, true>;
-      drivenPipelines: $ObjectMetadata.Link<IeFlowPipeline, true>;
+      definingActor: $ObjectMetadata.Link<ActorDefinition, false>;
+      invokedPipelines: $ObjectMetadata.Link<IeFlowPipeline, true>;
+      producedEmissions: $ObjectMetadata.Link<DatomEmission, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +191,9 @@ export interface KotobaMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AvgDurationMs'
+       *   display name: 'CanonicalTargetId'
        */
-      avgDurationMs: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,15 +227,15 @@ export interface KotobaMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvocationCount'
-       */
-      invocationCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsDeprecated'
        */
       isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +245,27 @@ export interface KotobaMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Namespace'
+       *   display name: 'OntologyVerificationState'
        */
-      namespace: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFile'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceFile: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Scale'
+       */
+      scale: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePath'
+       */
+      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
