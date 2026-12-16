@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsugite-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTsugite",
+  "ontologySha256": "c6b9a13e8bf90a7825587cd5c1e9b19eb3e6cb8fd8c6bfe92aaf2d55e176bd0e",
+  "ontologyMetadataSha256": "f359d59294d07536ceae326d35a995ca407282b1dae25ee6bfae2cd498d116c2",
+  "sdkTreeSha256": "276990dd5f1b380eb61949664d394d599d7fabe42475dcbbc58b7d09d057427b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "58cdd09193ffc3f9608c3c8b8433b387a5271fe44cd036738bc7fa27a0374b37"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "be4ffb62edbc27d61fb8c667b8f13a1cf3040c37a84b98ee979c7b111bb42f7f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "437842eb36c4f9afad7c13e92df4492149df298da1f789c5709566afa771134f"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateKotobaMethod.ts",
+      "sha256": "b83e0946863d5a6d338d33d66fb3771145831ae48c5d02bb0b07a176d25690c6"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDatomTransaction.ts",
+      "sha256": "322c79072392530d15ca239e5387bd48494bcaf9b0a66195cd4f895b8573430b"
+    },
+    {
+      "path": "sdk/ontology/actions/executeIeFlowPipeline.ts",
+      "sha256": "ba281d03566980de7a05c9d45ec617dc46ec1436670fb09d5530a85dc8227d9b"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "f6a6b1e5ac3765bd512e9022d916375021a29bfd70e2aa65e2943ea46968d164"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorDefinition.ts",
+      "sha256": "4a32405133bc28713172d8db8d011102776838524f2416fdab0a45b0a3fd54c0"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionSocialPostState.ts",
+      "sha256": "a5b66877365a3cfddfda1c611a50357821586a4711a7be76f1e6b11bd933163f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "24b035b13d6176445c25a7547ab0d82be187601c385952e30fdb5b261e929b3c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5f5c8fb5d6d154a0e96c1ad940ae8306da24580cf8809975269fa0f8e3f89158"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorDefinition.ts",
+      "sha256": "00572eb7eab04380d83c0bb0c940d162569f2c6e71f0a30db266e93179070d55"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "afd6a13ac0bf7f00faf63ce9b1cbfe279d7d783375b62dc71cdf193e1b934406"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEmission.ts",
+      "sha256": "97b2d8778c9bdc0bd83391fc578a9786e5ba65d68426b4173ea3772f0afe46c7"
+    },
+    {
+      "path": "sdk/ontology/objects/IeFlowPipeline.ts",
+      "sha256": "9d785b1d4a8f6e3f6024f33889c24f1e9763a883a3ef499179cfd66372f93d53"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaMethod.ts",
+      "sha256": "b330e926affaef31c8a40e70da6c8135a818d7e9b9a61f41e778ffd845154bb8"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPostState.ts",
+      "sha256": "b2655601e50abea2044ffd328897ef93a12e9b3f2f99dc54d8ed9ada9af61f05"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
