@@ -15,8 +15,10 @@ export {
   ActorDefinition,
   CoverageReport,
   DatomEmission,
+  RepositoryAnchor,
   IeFlowPipeline,
   KotobaMethod,
+  SekaiShushuDomain,
   SocialPostState,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

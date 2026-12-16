@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateKotobaMethod {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    avgDurationMs: {
-      displayName: 'AvgDurationMs';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,17 +47,17 @@ export namespace deprecateKotobaMethod {
       nullable: false;
       type: 'string';
     };
-    invocationCount: {
-      displayName: 'InvocationCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     isDeprecated: {
       displayName: 'IsDeprecated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     methodName: {
       displayName: 'MethodName';
@@ -65,14 +65,26 @@ export namespace deprecateKotobaMethod {
       nullable: false;
       type: 'string';
     };
-    namespace: {
-      displayName: 'Namespace';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sourceFile: {
-      displayName: 'SourceFile';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scale: {
+      displayName: 'Scale';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    sourcePath: {
+      displayName: 'SourcePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +104,10 @@ export namespace deprecateKotobaMethod {
   };
 
   /**
-   * Marks a Kotoba method as deprecated, signaling that it should no longer be invoked in new pipelines.
+   * Marks a Kotoba method as deprecated, preventing new invocations while preserving existing references.
    */
   export interface Params {
-    readonly avgDurationMs?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +119,19 @@ export namespace deprecateKotobaMethod {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invocationCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly methodName: ActionParam.PrimitiveType<'string'>;
 
-    readonly namespace: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceFile: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scale: ActionParam.PrimitiveType<'integer'>;
+
+    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace deprecateKotobaMethod {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Kotoba method as deprecated, signaling that it should no longer be invoked in new pipelines.
+     * Marks a Kotoba method as deprecated, preventing new invocations while preserving existing references.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deprecateKotobaMethod.Params,
@@ -140,30 +156,32 @@ export namespace deprecateKotobaMethod {
 }
 
 /**
- * Marks a Kotoba method as deprecated, signaling that it should no longer be invoked in new pipelines.
+ * Marks a Kotoba method as deprecated, preventing new invocations while preserving existing references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [avgDurationMs]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [invocationCount]
  * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
  * @param {ActionParam.PrimitiveType<"string">} methodName
- * @param {ActionParam.PrimitiveType<"string">} namespace
- * @param {ActionParam.PrimitiveType<"string">} sourceFile
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} scale
+ * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deprecateKotobaMethod extends ActionDefinition<deprecateKotobaMethod.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deprecateKotobaMethod';
-    description: 'Marks a Kotoba method as deprecated, signaling that it should no longer be invoked in new pipelines.';
+    description: 'Marks a Kotoba method as deprecated, preventing new invocations while preserving existing references.';
     displayName: 'Deprecate Kotoba Method';
     modifiedEntities: {
       KotobaMethod: {

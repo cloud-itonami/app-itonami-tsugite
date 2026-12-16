@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorDefinition } from './ActorDefinition.js';
-import type { DatomEmission } from './DatomEmission.js';
 import type { KotobaMethod } from './KotobaMethod.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,33 +17,52 @@ import type {
 
 export namespace IeFlowPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
+    | 'currentStage'
     | 'egressPermitted'
     | 'entityId'
-    | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isRunning'
-    | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'pipelineName'
-    | 'sourceMethod'
+    | 'repositoryAnchorId'
     | 'stageCount'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivingMethod: $SingleLinkAccessor<KotobaMethod>;
-    readonly emittedDatoms: DatomEmission.ObjectSet;
-    readonly triggeringActor: $SingleLinkAccessor<ActorDefinition>;
+    readonly invokingMethod: $SingleLinkAccessor<KotobaMethod>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentStage'
+     */
+    readonly currentStage: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +75,6 @@ export namespace IeFlowPipeline {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ErrorCount'
-     */
-    readonly errorCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +96,9 @@ export namespace IeFlowPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +108,21 @@ export namespace IeFlowPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'SourceMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StageCount'
      */
     readonly stageCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +165,8 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
     strictProps: IeFlowPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IeFlowPipeline';
-    description: 'An information-exchange flow pipeline that orchestrates method invocations across the tsugite mesh.';
-    displayName: 'IE-Flow Pipeline';
+    description: 'An information-extraction flow pipeline that orchestrates multi-stage data processing within the tsugite application.';
+    displayName: 'IE Flow Pipeline';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,15 +174,13 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingMethod: $ObjectMetadata.Link<KotobaMethod, false>;
-      emittedDatoms: $ObjectMetadata.Link<DatomEmission, true>;
-      triggeringActor: $ObjectMetadata.Link<ActorDefinition, false>;
+      invokingMethod: $ObjectMetadata.Link<KotobaMethod, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +189,27 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentStage'
+       */
+      currentStage: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +222,6 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ErrorCount'
-       */
-      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +243,9 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +255,21 @@ export interface IeFlowPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StageCount'
        */
       stageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,6 +17,7 @@ import type {
 
 export namespace SocialPostState {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentState'
     | 'egressPermitted'
@@ -25,17 +26,25 @@ export namespace SocialPostState {
     | 'governanceStatus'
     | 'isLocked'
     | 'lastTransitionAt'
+    | 'ontologyVerificationState'
     | 'postId'
     | 'previousState'
+    | 'repositoryAnchorId'
     | 'transitionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managingActor: $SingleLinkAccessor<ActorDefinition>;
+    readonly drivingActor: $SingleLinkAccessor<ActorDefinition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,6 +96,12 @@ export namespace SocialPostState {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PostId'
      */
     readonly postId: $PropType['string'] | undefined;
@@ -96,6 +111,12 @@ export namespace SocialPostState {
      *   display name: 'PreviousState'
      */
     readonly previousState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface SocialPostState extends $ObjectTypeDefinition {
     strictProps: SocialPostState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPostState';
-    description: 'A state-machine record tracking the lifecycle of a social post within the tsugite social module.';
+    description: 'A state machine record tracking the lifecycle of a social post within the tsugite social module.';
     displayName: 'Social Post State';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface SocialPostState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managingActor: $ObjectMetadata.Link<ActorDefinition, false>;
+      drivingActor: $ObjectMetadata.Link<ActorDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,6 +243,12 @@ export interface SocialPostState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PostId'
        */
       postId: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,6 +258,12 @@ export interface SocialPostState extends $ObjectTypeDefinition {
        *   display name: 'PreviousState'
        */
       previousState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

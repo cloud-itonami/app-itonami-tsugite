@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IeFlowPipeline } from './IeFlowPipeline.js';
+import type { KotobaMethod } from './KotobaMethod.js';
 import type { SocialPostState } from './SocialPostState.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +21,27 @@ import type {
 export namespace ActorDefinition {
   export type PropertyKeys =
     | 'actorName'
+    | 'appVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'placementTier'
+    | 'placementZone'
+    | 'repositoryAnchorId'
     | 'requiredCapabilities'
-    | 'scale'
-    | 'sourcePath'
     | 'triggerTopic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedPostStates: SocialPostState.ObjectSet;
-    readonly triggeredPipelines: IeFlowPipeline.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly managedPosts: SocialPostState.ObjectSet;
+    readonly ownedMethods: KotobaMethod.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -44,6 +51,18 @@ export namespace ActorDefinition {
      *   display name: 'ActorName'
      */
     readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppVersion'
+     */
+    readonly appVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +96,33 @@ export namespace ActorDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlacementTier'
      */
     readonly placementTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'PlacementZone'
+     */
+    readonly placementZone: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RequiredCapabilities'
      */
     readonly requiredCapabilities: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Scale'
-     */
-    readonly scale: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourcePath'
-     */
-    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface ActorDefinition extends $ObjectTypeDefinition {
     strictProps: ActorDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorDefinition';
-    description: 'A Kotoba actor component registered in the tsugite mesh, bound to a source file and trigger topic.';
+    description: 'A registered actor in the tsugite Kotoba mesh, defining triggers, capabilities, and placement zone.';
     displayName: 'Actor Definition';
     icon: {
       type: 'blueprint';
@@ -155,14 +180,16 @@ export interface ActorDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedPostStates: $ObjectMetadata.Link<SocialPostState, true>;
-      triggeredPipelines: $ObjectMetadata.Link<IeFlowPipeline, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      managedPosts: $ObjectMetadata.Link<SocialPostState, true>;
+      ownedMethods: $ObjectMetadata.Link<KotobaMethod, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,6 +201,18 @@ export interface ActorDefinition extends $ObjectTypeDefinition {
        *   display name: 'ActorName'
        */
       actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppVersion'
+       */
+      appVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +246,33 @@ export interface ActorDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlacementTier'
        */
       placementTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'PlacementZone'
+       */
+      placementZone: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RequiredCapabilities'
        */
       requiredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Scale'
-       */
-      scale: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourcePath'
-       */
-      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
